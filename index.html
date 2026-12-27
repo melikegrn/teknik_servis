@@ -5,14 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hızlı Tamir Teknik Servis | Telefon ve bilgisayar tamiri</title>
 <meta name="description" content="Ekran değişimi aynı gün, 6 ay garanti. Arıza bildirim formunu doldurun, sizi arayalım.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* ===== Tasarım: Ayşegül Savlı =====  */
 :root{
-  --paper:#F2F5F7; --card:#FFFFFF; --ink:#13283B; --muted:#4F6272;
-  --tag:#FFC21A; --ok:#1B7F55; --line:#CBD5DD; --err:#B3261E;
-  --font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  /* STİL REHBERİ: 5 renk */
+  --ana:#13283B; --vurgu:#FFC21A; --zemin:#F2F5F7; --basari:#1B7F55; --uyari:#B3261E;
+  /* yardımcı tonlar */
+  --card:#FFFFFF; --muted:#4F6272; --line:#CBD5DD;
+  --paper:var(--zemin); --ink:var(--ana); --tag:var(--vurgu); --ok:var(--basari); --err:var(--uyari);
+  /* STİL REHBERİ: 2 yazı tipi */
+  --font-baslik:"Bricolage Grotesque",system-ui,"Segoe UI",Arial,sans-serif;
+  --font-metin:"Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif;
+  --font:var(--font-metin);
 }
+h1,h2,h3,.logo{font-family:var(--font-baslik)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--vurgu);color:var(--ana);padding:10px 16px;font-weight:700;border-radius:6px;z-index:10}
+.skip:focus{left:8px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
@@ -71,7 +80,14 @@ th,td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line)}
 th{font-size:.9rem;color:var(--muted);font-weight:600;background:#E9EEF2}
 tr:last-child td{border-bottom:0}
 td.price{font-weight:800}
-.g{background:#DDF1E7;color:var(--ok);font-weight:600;border-radius:999px;padding:3px 12px;font-size:.9rem;white-space:nowrap}
+.g{background:#DDF1E7;color:#14593A;font-weight:600;border-radius:999px;padding:3px 12px;font-size:.9rem;white-space:nowrap}
+/* ===== Kartlar: CSS Grid, telefonda 1, masaüstünde 3-4 sütun ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-top:6px solid var(--tag);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0 0 4px;font-size:1.15rem;line-height:1.25}
+.card .t{margin:0;color:var(--muted)}
+.card .p{margin:0 0 10px;font-weight:800;font-size:1.25rem}
+.card .g{align-self:flex-start;margin-top:auto}
 .fine{font-size:.9rem;color:var(--muted);margin-top:12px}
 
 .warranty{background:#E4ECF1}
@@ -85,10 +101,10 @@ ul.checks li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid 
 ul.checks li::before{content:"✓";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:.8rem;display:grid;place-content:center}
 ul.checks li.no::before{content:"✕";background:var(--err)}
 
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .rev{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:22px;margin:0;display:flex;flex-direction:column;gap:12px}
 .rev:first-child{border-color:var(--ink);border-width:2px}
-.stars{color:#C98A00;letter-spacing:2px;font-size:1.05rem}
+.stars{color:#8A5A00;letter-spacing:2px;font-size:1.05rem}
 .rev blockquote{margin:0;font-size:1.05rem}
 .rev figcaption{margin-top:auto;font-size:.9rem;color:var(--muted)}
 
@@ -110,6 +126,7 @@ footer{background:#0C1B29;color:#9FB3C4;padding:20px 0;font-size:.9rem}
 </style>
 </head>
 <body>
+<a class="skip" href="#ana-icerik">Ana içeriğe geç</a>
 
 <header class="top">
   <div class="wrap">
@@ -124,7 +141,7 @@ footer{background:#0C1B29;color:#9FB3C4;padding:20px 0;font-size:.9rem}
   </div>
 </header>
 
-<main>
+<main id="ana-icerik">
 <!-- ===== Hero + Arıza bildirim formu: Ege Yazan (kod) ===== -->
 <div class="hero">
   <div class="wrap">
@@ -194,16 +211,11 @@ footer{background:#0C1B29;color:#9FB3C4;padding:20px 0;font-size:.9rem}
   <div class="wrap">
     <h2 class="sec">Sık yapılan işler: yaklaşık fiyat ve süre</h2>
     <p class="sec-sub">Kesin fiyat cihazın modeline göre değişir. Cihazı inceledikten sonra size net fiyatı söyler, onayınız olmadan işleme başlamayız.</p>
-    <div class="table">
-      <table>
-        <thead><tr><th>İş</th><th>Süre</th><th>Fiyat</th><th>Garanti</th></tr></thead>
-        <tbody>
-          <tr><td>Ekran değişimi</td><td>Aynı gün</td><td class="price">Modele göre</td><td><span class="g">6 ay</span></td></tr>
-          <tr><td>Batarya değişimi</td><td>1 saat</td><td class="price">Modele göre</td><td><span class="g">6 ay</span></td></tr>
-          <tr><td>Bilgisayar format + kurulum</td><td>1 gün</td><td class="price">650 TL</td><td>İşçilik garantili</td></tr>
-          <tr><td>Sıvı teması kontrolü</td><td>Ön inceleme aynı gün</td><td class="price">Ücretsiz ön inceleme</td><td>Onarım sonrası bildirilir</td></tr>
-        </tbody>
-      </table>
+    <div class="cards">
+      <article class="card"><h3>Ekran değişimi</h3><p class="t">Aynı gün</p><p class="p">Modele göre fiyat</p><span class="g">6 ay garanti</span></article>
+      <article class="card"><h3>Batarya değişimi</h3><p class="t">1 saat</p><p class="p">Modele göre fiyat</p><span class="g">6 ay garanti</span></article>
+      <article class="card"><h3>Bilgisayar format + kurulum</h3><p class="t">1 gün</p><p class="p">650 TL</p><span class="g">İşçilik garantili</span></article>
+      <article class="card"><h3>Sıvı teması kontrolü</h3><p class="t">Aynı gün ön inceleme</p><p class="p">Ücretsiz</p><span class="g">Sonuç bildirilir</span></article>
     </div>
     <p class="fine">Fiyat sorusu için formu doldurun ya da arayın: modelinizi söylemeniz yeterli.</p>
   </div>
@@ -254,7 +266,7 @@ footer{background:#0C1B29;color:#9FB3C4;padding:20px 0;font-size:.9rem}
         <dt>Sorumlu</dt><dd>Emre Bey</dd>
       </dl>
     </div>
-    <div class="map" aria-label="Harita alanı"><p>Harita buraya eklenecek<br><small>(Google Maps gömme kodu)</small></p></div>
+    <div class="map"><p>Harita buraya eklenecek<br><small>(Google Maps gömme kodu)</small></p></div>
   </div>
 </section>
 </main>
