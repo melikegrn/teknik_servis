@@ -57,7 +57,8 @@ Müşterimizin zorluğu **güven**. Ayrıca aceleci ve tedirgin kullanıcılar, 
 
 ### Erişilebilirlik raporu (Lighthouse)
 
-- **Erişilebilirlik puanı:** `___ / 100` (F12 > Lighthouse > Accessibility ile ölçülüp buraya yazılacak)
+- **Erişilebilirlik puanı:** `96 / 100`
+- Düzelttikten sonra 100 / 100
 
 Düzelttiğimiz 3 şey:
 1. "Ana içeriğe geç" bağlantısı eklendi (klavye ve ekran okuyucu kullanıcıları için).
